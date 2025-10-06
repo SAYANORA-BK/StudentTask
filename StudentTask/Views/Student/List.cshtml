@@ -1,0 +1,38 @@
+﻿@model IEnumerable<Student>
+
+@{
+    ViewData["Title"] = "Registered Students";
+}
+
+<h2>Registered Students</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>StudentId</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Qualifications</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.StudentId</td>
+                <td>@student.FirstName @student.LastName</td>
+                <td>@student.Email</td>
+                <td>@student.PhoneNumber</td>
+                <td>
+                    <ul>
+                        @foreach (var q in student.Qualifications)
+                        {
+                            <li>@q.CourseName </li>
+                        }
+                    </ul>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
